@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Translator Sederhana</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f3f3f3;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    select, button {
+      padding: 8px;
+      margin-top: 5px;
+    }
+    .output {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-top: 15px;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🌐 Translator Sederhana</h2>
+
+  <textarea id="inputText" placeholder="Masukkan teks di sini..."></textarea><br>
+
+  <label for="targetLang">Terjemahkan ke:</label>
+  <select id="targetLang">
+    <option value="en">Inggris</option>
+    <option value="id">Indonesia</option>
+    <option value="fr">Prancis</option>
+    <option value="es">Spanyol</option>
+    <option value="ja">Jepang</option>
+    <option value="ar">Arab</option>
+    <!-- Tambah bahasa lain jika perlu -->
+  </select>
+
+  <br><button onclick="translateText()">Terjemahkan</button>
+
+  <h3>Hasil:</h3>
+  <div class="output" id="translatedText"></div>
+
+  <script>
+   async (params) => {
+     async function translateText() {
+       const text = document.getElementById("inputText").value;
+       const targetLang = document.getElementById("targetLang").value;
+ 
+       if (!text) {
+         alert("Masukkan teks terlebih dahulu.");
+         return;
+       }
+   }
+
+      const response = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`);
+      const result = await response.json();
+
+      const translated = result[0].map(item => item[0]).join('');
+      document.getElementById("translatedText").textContent = translated;
+    }
+  </script>
+
+</body>
+</html>

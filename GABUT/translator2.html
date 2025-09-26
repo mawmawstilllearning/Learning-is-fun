@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sederhana</title>
+  <style>
+      body {
+font-family: monospace;
+padding: 30px;
+background: #1f1f1f;
+}
+      textarea {
+width: 60%;
+height: 100px;
+padding: 10px;
+margin-bottom: 10px;
+background-color: #1f1f1f;
+color: white;
+}
+      select, button {
+padding: 8px;           
+margin-top: 5px;
+}
+      .output {
+background: #1f1f1f;
+border: 1px solid #1f1f1f;
+padding: 10px;
+margin-top: 15px;
+min-height: 50px;
+}
+  </style>
+</head>
+
+<body>
+  <h2 style="color:#816ad3 ;"> Translator sederhana</h2>
+
+
+
+<textarea id="inputText" placeholder="masukan teks di sini..."></textarea><br>
+<style>
+
+
+
+  
+</style>
+<label for="targetLang" 
+
+style="color: #816ad3;">Terjemahkan ke</label>
+<select id="targetLang">
+  <option value="en">Inggris</option>
+    <option value="id">Indonesia</option>
+    <option value="fr">Prancis</option>
+    <option value="es">Spanyol</option>
+    <option value="ja">Jepang</option>
+    <option value="ar">Arab</option>
+  
+  </select>
+
+  <br><button onclick="translatetext()">Terjemahkan</button>
+
+  <h2 style="color: #816ad3;">hasil:</h2>
+
+  <div class="output" id="translatedText"></div>
+ <script>
+
+
+
+
+
+ </script>
+
+</body>
+
+</html>
+
+
+
